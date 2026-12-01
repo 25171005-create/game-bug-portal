@@ -65,6 +65,23 @@ class PortalTest extends TestCase
         $this->assertDatabaseHas('reports', ['title' => '改ざんテスト', 'status' => 0]);
     }
 
+    public function test_status_is_not_mass_assignable_on_model(): void
+    {
+        $category = Category::first();
+
+        // $fillable に status を含めていないため、Model への直接の一括代入でも
+        // status は無視され、デフォルトの未対応（0）で登録される。
+        $report = Report::create([
+            'category_id' => $category->id,
+            'player_name' => '直接登録',
+            'title' => 'モデル直行テスト',
+            'body' => 'status=1 を直接渡しても未対応になるはず。',
+            'status' => 1,
+        ]);
+
+        $this->assertSame(0, $report->fresh()->status);
+    }
+
     public function test_guest_cannot_access_admin(): void
     {
         $this->get('/admin')->assertRedirect('/login');

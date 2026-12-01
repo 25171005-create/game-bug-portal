@@ -1,7 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminReportController;
-use App\Http\Controllers\Admin\ReportController as AdminReportControllerAlias;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
@@ -17,11 +16,11 @@ Route::post('/reports', [ReportController::class, 'store'])->name('reports.store
  * ログイン画面は Laravel Breeze が提供する（routes/auth.php）。
  */
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', [AdminReportControllerAlias::class, 'index'])->name('dashboard');
-    Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
-    Route::patch('/reports/{report}', [AdminReportControllerAlias::class, 'update'])->name('reports.update');
+    Route::get('/', [AdminReportController::class, 'index'])->name('dashboard');
+    Route::get('/reports', [AdminReportController::class, 'list'])->name('reports.index');
+    Route::patch('/reports/{report}', [AdminReportController::class, 'update'])->name('reports.update');
     Route::patch('/reports/{report}/status', [AdminReportController::class, 'updateStatus'])->name('reports.updateStatus');
-    Route::delete('/reports/{report}', [AdminReportControllerAlias::class, 'destroy'])->name('reports.destroy');
+    Route::delete('/reports/{report}', [AdminReportController::class, 'destroy'])->name('reports.destroy');
 });
 
 // Breeze の /dashboard は管理画面へ案内する

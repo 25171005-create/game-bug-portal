@@ -34,15 +34,18 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($samples as [$categoryName, $player, $title, $body, $status]) {
-            Report::updateOrCreate(
+            $report = Report::updateOrCreate(
                 ['title' => $title],
                 [
                     'category_id' => $categories->firstWhere('name', $categoryName)->id,
                     'player_name' => $player,
                     'body' => $body,
-                    'status' => $status,
                 ]
             );
+
+            // status は $fillable 外のため、個別代入で設定する。
+            $report->status = $status;
+            $report->save();
         }
     }
 }
